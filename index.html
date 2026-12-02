@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Salaire d'apprenti : avez-vous payé trop d'impôt ? (revenus 2023 à 2025)</title>
+<meta name="description" content="Le salaire d'apprenti est exonéré jusqu'au SMIC annuel. Entrez trois montants : l'outil calcule ce qui a été déclaré en trop, l'impôt payé en trop en ordre de grandeur, la date limite et le texte de la réclamation.">
+<link rel="canonical" href="https://businessiajc.github.io/impot-apprenti/">
+<link rel="icon" href="data:,">
+<style>
+  :root { --encre:#17202a; --gris:#56616c; --trait:#d9dde1; --fond:#f7f6f3; --carte:#fff; --accent:#1d5c4a; --non:#9b2c1f; --doute:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fond); color:var(--encre); font:17px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:2rem 1rem 4rem; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:0 0 .6rem; }
+  h2 { font-size:1.25rem; margin:2.4rem 0 .6rem; }
+  p { margin:.5rem 0; }
+  form, .bloc { background:var(--carte); border:1px solid var(--trait); border-radius:4px; padding:1.1rem; margin-top:1.2rem; }
+  label { display:block; font:600 .9rem/1.3 system-ui, sans-serif; margin:.9rem 0 .25rem; }
+  form > label:first-child { margin-top:0; }
+  input, select, textarea { width:100%; font:1rem system-ui, sans-serif; padding:.5rem; border:1px solid #aab1b8; border-radius:3px; background:#fff; color:var(--encre); }
+  .deux { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 .8rem; }
+  .deux label { margin-top:0; }
+  button { font:600 .95rem system-ui, sans-serif; padding:.6rem 1rem; border-radius:3px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin:1rem .5rem 0 0; }
+  button.sec { background:#fff; color:var(--accent); }
+  button.lien { border:0; background:none; color:var(--non); padding:0; margin:0; font-weight:400; text-decoration:underline; }
+  #resultat:empty { display:none; }
+  .verdict { font-size:1.2rem; font-weight:700; }
+  .trop .verdict { color:var(--non); } .moins .verdict, .hors_champ .verdict { color:var(--doute); } .juste .verdict { color:var(--accent); }
+  table { border-collapse:collapse; margin:.6rem 0; font:.95rem system-ui, sans-serif; } td, th { border:1px solid var(--trait); padding:.3rem .6rem; text-align:right; } th:first-child, td:first-child { text-align:left; }
+  .note { color:var(--gris); font-size:.95rem; }
+  li { margin:.35rem 0; overflow-wrap:anywhere; }
+  textarea { min-height:14rem; font:.9rem/1.45 ui-monospace, Consolas, monospace; }
+  a { color:var(--accent); overflow-wrap:anywhere; }
+  footer { border-top:1px solid var(--trait); margin-top:2.5rem; padding-top:1rem; color:var(--gris); font-size:.9rem; }
+  @media (max-width:420px) { .deux { grid-template-columns:minmax(0,1fr); } .deux label { margin-top:.9rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Salaire d'apprenti : avez-vous payé trop d'impôt ?</h1>
+<p>Un salaire d'apprenti n'est imposable que pour la part qui dépasse le SMIC annuel : 21 622 € pour 2025. Si tout le salaire a été déclaré, le foyer a payé trop. Pour les revenus de 2023, la réclamation doit partir avant le 31 décembre 2026.</p>
+<p>Deux situations à regarder de près. L'apprenti est rattaché au foyer de ses parents : ses salaires ne sont pas préremplis, ce sont les parents qui les saisissent. Ou l'apprenti déclare seul : le montant prérempli peut être à corriger, la brochure officielle cite les apprentis parmi les cas où il est inexact.</p>
+
+<form id="f" autocomplete="off">
+  <div class="deux">
+    <div><label for="annee">Revenus de l'année</label>
+      <select id="annee" required><option value="">Choisir</option><option value="2025">2025 (déclarés en 2026)</option><option value="2024">2024 (déclarés en 2025)</option><option value="2023">2023 (déclarés en 2024)</option></select></div>
+    <div><label for="contrat">Type de contrat</label>
+      <select id="contrat" required><option value="">Choisir</option><option value="apprentissage">Contrat d'apprentissage</option><option value="pro">Contrat de professionnalisation</option><option value="militaire">Apprenti militaire</option></select></div>
+  </div>
+  <label for="apprenti">Salaire net imposable perçu comme apprenti cette année-là (€)</label>
+  <input id="apprenti" inputmode="decimal" required placeholder="Cumul net imposable du bulletin de décembre, ex. 14 300">
+  <label for="autres">Autres salaires imposables de l'apprenti la même année, hors contrat d'apprentissage (€)</label>
+  <input id="autres" inputmode="decimal" placeholder="Job d'été, CDD avant le contrat... vide si aucun">
+  <label for="declare">Salaires déclarés pour l'apprenti cette année-là (€)</label>
+  <input id="declare" inputmode="decimal" required placeholder="Montant porté sur la déclaration">
+  <p class="note">Le montant déclaré figure dans la copie de la déclaration de l'année, dans l'espace particulier sur impots.gouv.fr. Si l'apprenti était rattaché, regardez la déclaration des parents.</p>
+  <button type="submit">Calculer</button>
+</form>
+
+<div id="resultat" class="bloc" aria-live="polite"></div>
+
+<div id="suite" hidden>
+<h2>Que faire</h2>
+<ol>
+  <li>Rassemblez le contrat d'apprentissage et le bulletin de paie de décembre : il porte le cumul net imposable de l'année.</li>
+  <li>Connectez-vous à l'espace particulier de la personne qui a déclaré ces salaires : l'apprenti s'il déclarait seul, ses parents s'il était rattaché.</li>
+  <li>Déposez une réclamation en ligne avec le texte ci-dessous, relu et complété, et les pièces jointes.</li>
+</ol>
+<label for="texte">Texte de la réclamation, à relire et compléter</label>
+<textarea id="texte"></textarea>
+<p class="note">Rien n'est envoyé : la page ne communique avec aucun serveur.</p>
+</div>
+
+<h2>Les limites par année</h2>
+<table>
+  <tr><th>Revenus de</th><th>Exonéré jusqu'à</th><th>Réclamer avant le</th></tr>
+  <tr><td>2023</td><td>20 815 €</td><td>31/12/2026</td></tr>
+  <tr><td>2024</td><td>21 273 €</td><td>31/12/2026 *</td></tr>
+  <tr><td>2025</td><td>21 622 €</td><td>31/12/2028</td></tr>
+</table>
+<p class="note">* La règle générale (réclamer avant la fin de la 2e année qui suit la mise en recouvrement de l'impôt) donnerait le 31/12/2027 pour les revenus 2024, mais une fiche officielle indique le 31/12/2026. Prenez la date la plus proche.</p>
+<ul>
+  <li>L'exonération vaut pour le contrat d'apprentissage, dans le privé comme dans la fonction publique. Pas pour le contrat de professionnalisation, ni pour les apprentis militaires.</li>
+  <li>La limite s'applique au salaire net imposable, avant les 10 % de frais. Exemple officiel : 22 000 € perçus en 2025, 378 € à déclarer.</li>
+  <li>Seuls les salaires du contrat d'apprentissage profitent de cette exonération. Un job d'été la même année n'en profite pas ; il peut relever d'une autre, celle des étudiants de moins de 26 ans (5 405 € pour 2025). Dans ce cas, n'entrez ici que la part imposable.</li>
+</ul>
+<p class="note">Sources lues le 2 décembre 2026 : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11249" rel="noopener">service-public F11249</a> ; brochures pratiques de l'impôt sur le revenu (impots.gouv.fr) des revenus 2023, 2024 et 2025, rubrique « salaire des apprentis munis d'un contrat » et déclaration préremplie ; exonération des étudiants : <a href="https://www.impots.gouv.fr/sites/default/files/aide/pas-a-pas/declarer/declarer-revenus-exoneres.html" rel="noopener">aide impots.gouv.fr</a> ; délais de réclamation : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F110" rel="noopener">F110</a> et <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33885" rel="noopener">F33885</a> ; article 81 bis du Code général des impôts. Montant exact : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R2740" rel="noopener">simulateur officiel</a>.</p>
+
+<footer>
+  <p>Information générale, pas un conseil fiscal. L'outil ne connaît que vos chiffres : il ne voit ni votre avis d'impôt ni votre foyer. Le remboursement dépend de l'administration.</p>
+  <p>Outil gratuit, sans publicité ni mesure d'audience, écrit avec l'aide d'une IA. Hébergé par GitHub Pages (GitHub, Inc.). <a href="https://github.com/businessiajc/impot-apprenti" rel="noopener">Code source</a>.</p>
+</footer>
+</main>
+<script src="regles.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(nom, texte, classe) { var e = document.createElement(nom); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; }
+  var TITRES = {
+    trop: "Trop déclaré : une réclamation est possible.",
+    juste: "Le montant déclaré correspond : rien à réclamer.",
+    moins: "Rien à réclamer d'après vos chiffres.",
+    hors_champ: "Pas d'exonération pour ce contrat.",
+    incomplet: "Il manque une information."
+  };
+  $("f").onsubmit = function (ev) {
+    ev.preventDefault();
+    var e = { annee: $("annee").value, contrat: $("contrat").value, apprenti: $("apprenti").value, autres: $("autres").value, declare: $("declare").value };
+    var r = Regles.analyser(e);
+    var z = $("resultat");
+    z.textContent = "";
+    z.className = "bloc " + r.verdict;
+    z.appendChild(el("p", TITRES[r.verdict], "verdict"));
+    r.lignes.forEach(function (t) { z.appendChild(el("p", t)); });
+    if (r.verdict === "trop") {
+      z.appendChild(el("p", "Impôt payé en trop, ordre de grandeur selon le taux marginal du foyer :"));
+      var tb = el("table"), h = el("tr");
+      h.appendChild(el("th", "Taux marginal")); h.appendChild(el("th", "Impôt en trop"));
+      tb.appendChild(h);
+      r.estimations.forEach(function (x) {
+        var l = el("tr");
+        l.appendChild(el("td", x.taux + " %" + (x.taux === 0 ? " (foyer non imposable)" : "")));
+        l.appendChild(el("td", Regles.euros(x.impot)));
+        tb.appendChild(l);
+      });
+      z.appendChild(tb);
+      z.appendChild(el("p", "Date limite pour réclamer : " + r.echeance.date + ". " + r.echeance.note, "verdict"));
+      r.notes.forEach(function (t) { z.appendChild(el("p", t, "note")); });
+      $("texte").value = Regles.reclamation(e, r);
+      $("suite").hidden = false;
+    } else {
+      $("suite").hidden = true;
+    }
+    z.scrollIntoView({ block: "nearest" });
+  };
+})();
+</script>
+</body>
+</html>

@@ -40,7 +40,7 @@
 <body>
 <main>
 <h1>Salaire d'apprenti : avez-vous payé trop d'impôt ?</h1>
-<p>Un salaire d'apprenti n'est imposable que pour la part qui dépasse le SMIC annuel : 21 622 € pour 2025. Si tout le salaire a été déclaré, le foyer a payé trop. Pour les revenus de 2023, la réclamation doit partir avant le 31 décembre 2026.</p>
+<p>Un salaire d'apprenti n'est imposable que pour la part qui dépasse le SMIC annuel : 21 622 € pour 2025. Si tout le salaire a été déclaré, le foyer a payé trop. <span id="delai2023">Pour les revenus de 2023, la réclamation doit partir avant le 31 décembre 2026.</span></p>
 <p>Deux situations à regarder de près. L'apprenti est rattaché au foyer de ses parents : ses salaires ne sont pas préremplis, ce sont les parents qui les saisissent. Ou l'apprenti déclare seul : le montant prérempli peut être à corriger, la brochure officielle cite les apprentis parmi les cas où il est inexact.</p>
 
 <form id="f" autocomplete="off">
@@ -102,11 +102,13 @@
   function el(nom, texte, classe) { var e = document.createElement(nom); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; }
   var TITRES = {
     trop: "Trop déclaré : une réclamation est possible.",
+    clos: "Trop déclaré, mais le délai de réclamation est passé.",
     juste: "Le montant déclaré correspond : rien à réclamer.",
     moins: "Rien à réclamer d'après vos chiffres.",
     hors_champ: "Pas d'exonération pour ce contrat.",
     incomplet: "Il manque une information."
   };
+  if (Regles.echeance(2023, Regles.aujourdhui()).clos) $("delai2023").textContent = "Pour les revenus de 2023, le délai ordinaire de réclamation a pris fin au dernier jour de 2026.";
   $("f").onsubmit = function (ev) {
     ev.preventDefault();
     var e = { annee: $("annee").value, contrat: $("contrat").value, apprenti: $("apprenti").value, autres: $("autres").value, declare: $("declare").value };
@@ -116,6 +118,7 @@
     z.className = "bloc " + r.verdict;
     z.appendChild(el("p", TITRES[r.verdict], "verdict"));
     r.lignes.forEach(function (t) { z.appendChild(el("p", t)); });
+    if (r.verdict === "clos") z.appendChild(el("p", "Délai : " + r.echeance.date + ". " + r.echeance.note, "verdict"));
     if (r.verdict === "trop") {
       z.appendChild(el("p", "Impôt payé en trop, ordre de grandeur selon le taux marginal du foyer :"));
       var tb = el("table"), h = el("tr");

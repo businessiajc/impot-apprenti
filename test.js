@@ -2,7 +2,7 @@
 const assert = require("assert");
 const R = require("./regles.js");
 const base = { annee: "2025", contrat: "apprentissage", apprenti: "14300", autres: "0", declare: "14300" };
-const v = (c) => R.analyser(Object.assign({}, base, c));
+const v = (c, jour) => R.analyser(Object.assign({}, base, c), jour || "2026-12-04");
 const N = (s) => s.replace(/[  ]/g, " ");
 let n = 0;
 function t(nom, f) { try { f(); n++; } catch (e) { console.error("ECHEC", nom, e.message); process.exitCode = 1; } }
@@ -42,5 +42,9 @@ t("texte de réclamation", () => {
   assert.strictEqual(R.reclamation(base, v({ declare: "0" })), "");
 });
 t("écart d'arrondi", () => { assert.strictEqual(v({ apprenti: "22000", declare: "385" }).verdict, "juste"); assert.strictEqual(v({ apprenti: "22000", declare: "390" }).verdict, "trop"); assert.strictEqual(v({ apprenti: "22000", declare: "360" }).verdict, "moins"); });
+t("dernier jour 2023 encore ouvert", () => assert.strictEqual(v({ annee: "2023", apprenti: "9000", declare: "9000" }, "2026-12-31").verdict, "trop"));
+t("2023 clos en 2027, sans texte de réclamation", () => { const e = { annee: "2023", apprenti: "9000", declare: "9000" }; const r = v(e, "2027-01-01"); assert.strictEqual(r.verdict, "clos"); assert.strictEqual(R.reclamation(Object.assign({}, base, e), r), ""); });
+t("2024 en 2027 : règle générale, avec réserve", () => { const r = v({ annee: "2024", apprenti: "9000", declare: "9000" }, "2027-03-01"); assert.strictEqual(r.verdict, "trop"); assert.strictEqual(r.echeance.date, "31 décembre 2027"); assert.ok(r.echeance.note.includes("refusée")); });
+t("2024 clos en 2028", () => assert.strictEqual(v({ annee: "2024", apprenti: "9000", declare: "9000" }, "2028-01-01").verdict, "clos"));
 t("euros",() => assert.strictEqual(N(R.euros(1234567)), "1 234 567 €"));
 console.log(n + " tests OK");

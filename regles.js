@@ -10,6 +10,23 @@
   };
   var TAUX = [0, 11, 30, 41];
 
+  function aujourdhui() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  /* Ce que dit la date limite le jour où l'on consulte (jour au format AAAA-MM-JJ). */
+  function echeance(annee, jour) {
+    if (annee === 2023 && jour > "2026-12-31")
+      return { clos: true, date: "31 décembre 2026", note: "Le délai ordinaire pour des revenus 2023 imposés en 2024 est terminé. Si votre avis a été établi plus tard (rectification), la date court à partir de cet avis : demandez à votre service des impôts." };
+    if (annee === 2024 && jour > "2027-12-31")
+      return { clos: true, date: "31 décembre 2027", note: "Le délai ordinaire pour des revenus 2024 imposés en 2025 est terminé. Si votre avis a été établi plus tard (rectification), demandez à votre service des impôts." };
+    if (annee === 2024 && jour > "2026-12-31")
+      return { date: "31 décembre 2027", note: "C'est la date de la règle générale. Une fiche officielle indiquait le 31 décembre 2026, passé : la réclamation peut être refusée. Déposez sans attendre." };
+    if (annee === 2025 && jour > "2028-12-31")
+      return { clos: true, date: "31 décembre 2028", note: "Le délai ordinaire pour des revenus 2025 est terminé." };
+    return ECHEANCES[annee];
+  }
+
   function nombre(x) {
     if (x === undefined || x === null) return NaN;
     var s = String(x).replace(/[\s  ]/g, "").replace(",", ".");
@@ -24,7 +41,7 @@
   }
 
   /* e = { annee, contrat, apprenti, autres, declare } (montants nets imposables, en euros) */
-  function analyser(e) {
+  function analyser(e, jour) {
     var r = { verdict: "", lignes: [], notes: [] };
     var annee = Number(e.annee);
     if (!LIMITES[annee]) { r.verdict = "incomplet"; r.lignes.push("Choisissez une année entre 2023 et 2025."); return r; }
@@ -57,11 +74,11 @@
       if (trop < -10) r.lignes.push("Le montant déclaré est inférieur de " + euros(-trop) + " à ce qu'il fallait déclarer d'après vos chiffres. Vérifiez vos montants avant toute démarche.");
       return r;
     }
-    r.verdict = "trop";
+    r.echeance = echeance(annee, jour || aujourdhui());
+    r.verdict = r.echeance.clos ? "clos" : "trop";
     r.lignes.push(euros(trop) + " de salaire déclarés en trop.");
     var base = trop * 0.9;
     r.estimations = TAUX.map(function (t) { return { taux: t, impot: Math.round(base * t / 100) }; });
-    r.echeance = ECHEANCES[annee];
     r.notes.push("Estimation : 10 % de frais déduits, puis le taux marginal du foyer. La décote et le plafonnement du quotient familial peuvent changer le chiffre réel. Le simulateur officiel donne le montant exact.");
     r.notes.push("Plafond : on ne récupère jamais plus que l'impôt payé cette année-là, inscrit sur l'avis. Un apprenti qui déclare seul un petit salaire paie souvent peu ou rien à cause de la décote.");
     return r;
@@ -86,6 +103,6 @@
     ].join("\n");
   }
 
-  var api = { LIMITES: LIMITES, ECHEANCES: ECHEANCES, analyser: analyser, reclamation: reclamation, nombre: nombre, euros: euros };
+  var api = { LIMITES: LIMITES, ECHEANCES: ECHEANCES, echeance: echeance, aujourdhui: aujourdhui, analyser: analyser, reclamation: reclamation, nombre: nombre, euros: euros };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else racine.Regles = api;
 })(this);

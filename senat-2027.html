@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Apprentis imposables en 2027 ? Ce que le Sénat a voté, et ce que ça changerait</title>
+<meta name="description" content="Le Sénat a adopté la fin de l'exonération propre aux apprentis (budget 2027). Ce n'est pas une loi. Calculez l'effet : apprenti qui déclare seul ou rattaché à ses parents.">
+<link rel="canonical" href="https://businessiajc.github.io/impot-apprenti/senat-2027.html">
+<link rel="icon" href="data:,">
+<style>
+  :root { --encre:#17202a; --gris:#56616c; --trait:#d9dde1; --fond:#f7f6f3; --carte:#fff; --accent:#1d5c4a; --non:#9b2c1f; --doute:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fond); color:var(--encre); font:17px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:2rem 1rem 4rem; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:0 0 .6rem; }
+  h2 { font-size:1.25rem; margin:2.4rem 0 .6rem; }
+  p { margin:.5rem 0; }
+  form, .bloc { background:var(--carte); border:1px solid var(--trait); border-radius:4px; padding:1.1rem; margin-top:1.2rem; }
+  label { display:block; font:600 .9rem/1.3 system-ui, sans-serif; margin:.9rem 0 .25rem; }
+  form > label:first-child { margin-top:0; }
+  input, select, textarea { width:100%; font:1rem system-ui, sans-serif; padding:.5rem; border:1px solid #aab1b8; border-radius:3px; background:#fff; color:var(--encre); }
+  .deux { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 .8rem; }
+  .deux label { margin-top:0; }
+  button { font:600 .95rem system-ui, sans-serif; padding:.6rem 1rem; border-radius:3px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin:1rem .5rem 0 0; }
+  button.sec { background:#fff; color:var(--accent); }
+  button.lien { border:0; background:none; color:var(--non); padding:0; margin:0; font-weight:400; text-decoration:underline; }
+  #resultat:empty { display:none; }
+  .verdict { font-size:1.2rem; font-weight:700; }
+  .trop .verdict { color:var(--non); } .moins .verdict, .hors_champ .verdict { color:var(--doute); } .juste .verdict { color:var(--accent); }
+  table { border-collapse:collapse; margin:.6rem 0; font:.95rem system-ui, sans-serif; } td, th { border:1px solid var(--trait); padding:.3rem .6rem; text-align:right; } th:first-child, td:first-child { text-align:left; }
+  .note { color:var(--gris); font-size:.95rem; }
+  li { margin:.35rem 0; overflow-wrap:anywhere; }
+  textarea { min-height:14rem; font:.9rem/1.45 ui-monospace, Consolas, monospace; }
+  a { color:var(--accent); overflow-wrap:anywhere; }
+  footer { border-top:1px solid var(--trait); margin-top:2.5rem; padding-top:1rem; color:var(--gris); font-size:.9rem; }
+  @media (max-width:420px) { .deux { grid-template-columns:minmax(0,1fr); } .deux label { margin-top:.9rem; } }
+  @media (max-width:640px) { table, tbody, tr, td { display:block; width:100%; } tr:first-child { display:none; } tr { margin:.8rem 0; } td { text-align:right; display:flex; justify-content:space-between; gap:1rem; } td:first-child { font-weight:700; } td:first-child::before { content:"Salaire de l'année"; } td::before { content:attr(data-t); text-align:left; font-weight:400; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Salaire d'apprenti imposable : ce que le Sénat a voté</h1>
+<p><strong>Ce n'est pas une loi.</strong> Situation au 4 décembre 2026 : l'Assemblée nationale a rejeté la première partie du budget 2027 le 4 novembre. Le Sénat l'a adoptée le 29 novembre, avec un amendement qui met fin à l'exonération propre aux apprentis (amendement I-5 de sa commission des finances). Le texte continue son parcours ; la mesure peut disparaître ou changer.</p>
+
+<h2>Ce que dit le texte voté</h2>
+<ul>
+  <li>Aujourd'hui, un salaire d'apprenti est exonéré d'impôt sur le revenu jusqu'au SMIC annuel : 21 622 € pour les revenus 2025.</li>
+  <li>Avec l'amendement, la limite devient celle des jobs étudiants : trois SMIC mensuels, soit 5 405 € pour 2025.</li>
+  <li>L'amendement n'écrit aucune année d'application. Je ne sais pas s'il viserait les salaires de 2026 ou ceux de 2027.</li>
+  <li>Le Gouvernement a rendu un avis « sagesse » : il ne s'est prononcé ni pour ni contre.</li>
+</ul>
+
+<h2>Le point que le chiffre « 5 405 € » cache</h2>
+<p>Un apprenti qui déclare seul, sans autre revenu, ne paierait un premier euro qu'à partir d'environ <strong id="seuil_s">24 957 €</strong> de salaire net imposable sur l'année (contre environ <span id="seuil_a">41 174 €</span> aujourd'hui). En dessous, le barème et la décote ramènent l'impôt à zéro. L'effet se concentre sur les apprentis rattachés au foyer de parents imposables.</p>
+<table>
+  <tr><th>Salaire d'apprenti de l'année</th><th>Seul, aujourd'hui</th><th>Seul, texte du Sénat</th><th>Rattaché, parents à 11 %</th><th>Rattaché, parents à 30 %</th></tr>
+  <tr><td>12 000 €</td><td data-t="Seul, aujourd'hui">0 €</td><td data-t="Seul, texte du Sénat">0 €</td><td data-t="Rattaché, parents à 11 %">+ 653 €</td><td data-t="Rattaché, parents à 30 %">+ 1 781 €</td></tr>
+  <tr><td>18 000 €</td><td data-t="Seul, aujourd'hui">0 €</td><td data-t="Seul, texte du Sénat">0 €</td><td data-t="Rattaché, parents à 11 %">+ 1 247 €</td><td data-t="Rattaché, parents à 30 %">+ 3 401 €</td></tr>
+  <tr><td>24 000 €</td><td data-t="Seul, aujourd'hui">0 €</td><td data-t="Seul, texte du Sénat">0 €</td><td data-t="Rattaché, parents à 11 %">+ 1 605 €</td><td data-t="Rattaché, parents à 30 %">+ 4 379 €</td></tr>
+  <tr><td>30 000 €</td><td data-t="Seul, aujourd'hui">0 €</td><td data-t="Seul, texte du Sénat">786 €</td><td data-t="Rattaché, parents à 11 %">+ 1 605 €</td><td data-t="Rattaché, parents à 30 %">+ 4 379 €</td></tr>
+</table>
+<p class="note">Colonnes « rattaché » : impôt en plus pour les parents, en ordre de grandeur (salaire nouvellement imposable, moins 10 %, au taux marginal indiqué). Calcul avec le barème et les limites des revenus 2025.</p>
+
+<h2>Votre cas</h2>
+<form id="f" autocomplete="off">
+  <label for="apprenti">Salaire net imposable comme apprenti sur une année (€)</label>
+  <input id="apprenti" inputmode="decimal" required placeholder="Cumul net imposable du bulletin de décembre, ex. 14 300">
+  <label for="autres">Autres salaires imposables de l'apprenti la même année (€)</label>
+  <input id="autres" inputmode="decimal" placeholder="Vide si aucun">
+  <button type="submit">Calculer</button>
+</form>
+<div id="resultat" class="bloc" aria-live="polite"></div>
+
+<h2>Ce que le calcul ne voit pas</h2>
+<ul>
+  <li>« Seul » veut dire célibataire, une part, sans autre revenu, avec la déduction de 10 % et sans frais réels ni réduction d'impôt.</li>
+  <li>Pour les parents, le taux marginal ne suffit pas toujours : un foyer peut changer de tranche, perdre une partie de sa décote, ou devenir imposable.</li>
+  <li>Ne décidez pas d'un rattachement avec cette page. Rattacher un enfant change aussi le nombre de parts : il faut comparer les deux déclarations dans le <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R2740" rel="noopener">simulateur officiel</a>.</li>
+  <li>Le barème et le SMIC qui s'appliqueraient ne sont pas ceux de 2025 : les seuils bougeront avec eux.</li>
+</ul>
+<p>Pour les années passées (2023 à 2025), l'exonération actuelle s'applique : <a href="./">vérifier si tout le salaire a été déclaré à tort</a>.</p>
+
+<p class="note">Sources lues le 4 décembre 2026 : <a href="https://www.senat.fr/enseance/2026-2027/155/Amdt_I-5.html" rel="noopener">amendement I-5, « Adopté »</a> ; <a href="https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-de-finances-pour-2027.html" rel="noopener">Sénat, budget 2027</a> ; <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11249" rel="noopener">service-public F11249</a> (apprentis) ; <a href="https://www.impots.gouv.fr/particulier/salaires-et-assimiles" rel="noopener">impots.gouv.fr, salaires</a> (5 405 €) ; <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1419" rel="noopener">F1419</a> (barème), <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34328" rel="noopener">F34328</a> (décote, seuil de 61 €), <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1989" rel="noopener">F1989</a> (10 %).</p>
+
+<footer>
+  <p>Information générale, pas un conseil fiscal. Rien n'est envoyé : le calcul se fait dans votre navigateur.</p>
+  <p>Outil gratuit, sans publicité ni mesure d'audience, écrit avec l'aide d'une IA. Hébergé par GitHub Pages (GitHub, Inc.). <a href="https://github.com/businessiajc/impot-apprenti" rel="noopener">Code source</a>. <a href="https://businessiajc.github.io/">Autres outils gratuits</a>.</p>
+</footer>
+</main>
+<script src="senat.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(nom, texte, classe) { var e = document.createElement(nom); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; }
+  $("f").onsubmit = function (ev) {
+    ev.preventDefault();
+    var a = Senat.nombre($("apprenti").value), o = Senat.nombre($("autres").value), z = $("resultat");
+    z.textContent = "";
+    if (isNaN(a) || isNaN(o) || a <= 0) { z.appendChild(el("p", "Entrez le salaire d'apprenti en chiffres, par exemple 14300.", "verdict")); return; }
+    var r = Senat.comparer(a, o), e = Senat.euros;
+    z.appendChild(el("p", r.ajoute ? e(r.ajoute) + " de salaire deviendraient imposables." : "Aucun effet : ce salaire resterait entièrement exonéré.", "verdict"));
+    z.appendChild(el("p", "S'il déclare seul : impôt d'environ " + e(r.actuel.impot) + " aujourd'hui, " + e(r.senat.impot) + " avec le texte du Sénat."));
+    if (r.ajoute) {
+      z.appendChild(el("p", "S'il est rattaché à ses parents, impôt en plus pour eux, selon leur taux marginal : " + r.parents.map(function (x) { return e(x.impot) + " à " + x.taux + " %"; }).join(", ") + "."));
+    }
+    z.appendChild(el("p", "Ordre de grandeur, avec les chiffres des revenus 2025. La mesure n'est pas définitive.", "note"));
+  };
+})();
+</script>
+</body>
+</html>

@@ -19,6 +19,10 @@ Exemple : 14 300 € de salaire d'apprenti en 2025, tous déclarés. Il fallait 
 | 2024 | 21 273 € | 31/12/2026 (date sûre, voir la page) |
 | 2025 | 21 622 € | 31/12/2028 |
 
+## Budget 2027
+
+Le 29 novembre 2026, le Sénat a adopté un amendement qui ramènerait l'exonération des apprentis à trois SMIC mensuels. Ce n'est pas une loi. Calcul et sources : https://businessiajc.github.io/impot-apprenti/senat-2027.html (tests : `node test_senat.js`).
+
 ## Sources
 
 Lues le 2 décembre 2026 : service-public.gouv.fr F11249, F110, F33885 ; brochures pratiques de l'impôt sur le revenu publiées par impots.gouv.fr pour les revenus 2023, 2024 et 2025.

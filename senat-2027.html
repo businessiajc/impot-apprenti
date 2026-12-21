@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
-<title>Apprentis imposables en 2027 ? Ce que le Sénat a voté, et ce que ça changerait</title>
-<meta name="description" content="Le Sénat a adopté la fin de l'exonération propre aux apprentis (budget 2027). Ce n'est pas une loi. Calculez l'effet : apprenti qui déclare seul ou rattaché à ses parents.">
+<title>Budget 2027 : le salaire des apprentis reste exonéré d'impôt</title>
+<meta name="description" content="Le budget 2027 adopté le 18 décembre 2026 ne reprend pas l'amendement du Sénat contre l'exonération des apprentis. Texte définitif lu, sources et calcul de ce qui a été évité.">
 <link rel="canonical" href="https://businessiajc.github.io/impot-apprenti/senat-2027.html">
 <link rel="icon" href="data:,">
 <style>
@@ -40,19 +40,20 @@
 </head>
 <body>
 <main>
-<h1>Salaire d'apprenti imposable : ce que le Sénat a voté</h1>
-<p><strong>Ce n'est pas une loi.</strong> Situation au 4 décembre 2026 : l'Assemblée nationale a rejeté la première partie du budget 2027 le 4 novembre. Le Sénat l'a adoptée le 29 novembre, avec un amendement qui met fin à l'exonération propre aux apprentis (amendement I-5 de sa commission des finances). Le texte continue son parcours ; la mesure peut disparaître ou changer.</p>
+<h1>Budget 2027 : le salaire des apprentis reste exonéré</h1>
+<p><strong>L'amendement du Sénat n'a pas survécu.</strong> Il ramenait l'exonération des apprentis à trois SMIC mensuels. Le budget 2027 a été adopté définitivement le 18 décembre 2026 à l'Assemblée nationale (article 49, alinéa 3), et son texte ne modifie pas l'article 81 bis du Code général des impôts, celui qui exonère les apprentis. La règle reste la même : pas d'impôt jusqu'au SMIC annuel.</p>
+<p class="note">Au 21 décembre 2026, la loi n'est pas encore promulguée. Le montant exonéré pour les salaires de 2026 n'est pas dans ce texte : il suit le SMIC. Pour 2025, c'était 21 622 €.</p>
 
-<h2>Ce que dit le texte voté</h2>
+<h2>Ce que le Sénat avait voté</h2>
 <ul>
-  <li>Aujourd'hui, un salaire d'apprenti est exonéré d'impôt sur le revenu jusqu'au SMIC annuel : 21 622 € pour les revenus 2025.</li>
-  <li>Avec l'amendement, la limite devient celle des jobs étudiants : trois SMIC mensuels, soit 5 405 € pour 2025.</li>
-  <li>L'amendement n'écrit aucune année d'application. Je ne sais pas s'il viserait les salaires de 2026 ou ceux de 2027.</li>
+  <li>La règle en vigueur : un salaire d'apprenti est exonéré d'impôt sur le revenu jusqu'au SMIC annuel : 21 622 € pour les revenus 2025.</li>
+  <li>Avec l'amendement I-5, la limite serait devenue celle des jobs étudiants : trois SMIC mensuels, soit 5 405 € pour 2025.</li>
+  <li>Première partie du budget adoptée par le Sénat le 29 novembre, texte entier le 9 décembre. L'Assemblée a ensuite retenu une autre version.</li>
   <li>Le Gouvernement a rendu un avis « sagesse » : il ne s'est prononcé ni pour ni contre.</li>
 </ul>
 
-<h2>Le point que le chiffre « 5 405 € » cache</h2>
-<p>Un apprenti qui déclare seul, sans autre revenu, ne paierait un premier euro qu'à partir d'environ <strong id="seuil_s">24 957 €</strong> de salaire net imposable sur l'année (contre environ <span id="seuil_a">41 174 €</span> aujourd'hui). En dessous, le barème et la décote ramènent l'impôt à zéro. L'effet se concentre sur les apprentis rattachés au foyer de parents imposables.</p>
+<h2>Ce que l'amendement aurait coûté</h2>
+<p>Un apprenti qui déclare seul, sans autre revenu, n'aurait payé un premier euro qu'à partir d'environ <strong id="seuil_s">24 957 €</strong> de salaire net imposable sur l'année (contre environ <span id="seuil_a">41 174 €</span> avec la règle en vigueur). En dessous, le barème et la décote ramènent l'impôt à zéro. L'effet se serait concentré sur les apprentis rattachés au foyer de parents imposables.</p>
 <table>
   <tr><th>Salaire d'apprenti de l'année</th><th>Seul, aujourd'hui</th><th>Seul, texte du Sénat</th><th>Rattaché, parents à 11 %</th><th>Rattaché, parents à 30 %</th></tr>
   <tr><td>12 000 €</td><td data-t="Seul, aujourd'hui">0 €</td><td data-t="Seul, texte du Sénat">0 €</td><td data-t="Rattaché, parents à 11 %">+ 653 €</td><td data-t="Rattaché, parents à 30 %">+ 1 781 €</td></tr>
@@ -62,7 +63,7 @@
 </table>
 <p class="note">Colonnes « rattaché » : impôt en plus pour les parents, en ordre de grandeur (salaire nouvellement imposable, moins 10 %, au taux marginal indiqué). Calcul avec le barème et les limites des revenus 2025.</p>
 
-<h2>Votre cas</h2>
+<h2>Ce que vous évitez</h2>
 <form id="f" autocomplete="off">
   <label for="apprenti">Salaire net imposable comme apprenti sur une année (€)</label>
   <input id="apprenti" inputmode="decimal" required placeholder="Cumul net imposable du bulletin de décembre, ex. 14 300">
@@ -77,11 +78,11 @@
   <li>« Seul » veut dire célibataire, une part, sans autre revenu, avec la déduction de 10 % et sans frais réels ni réduction d'impôt.</li>
   <li>Pour les parents, le taux marginal ne suffit pas toujours : un foyer peut changer de tranche, perdre une partie de sa décote, ou devenir imposable.</li>
   <li>Ne décidez pas d'un rattachement avec cette page. Rattacher un enfant change aussi le nombre de parts : il faut comparer les deux déclarations dans le <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R2740" rel="noopener">simulateur officiel</a>.</li>
-  <li>Le barème et le SMIC qui s'appliqueraient ne sont pas ceux de 2025 : les seuils bougeront avec eux.</li>
+  <li>Le calcul garde le barème et le SMIC de 2025 : les montants de 2026 sont différents.</li>
 </ul>
 <p>Pour les années passées (2023 à 2025), l'exonération actuelle s'applique : <a href="./">vérifier si tout le salaire a été déclaré à tort</a>.</p>
 
-<p class="note">Sources lues le 4 décembre 2026 : <a href="https://www.senat.fr/enseance/2026-2027/155/Amdt_I-5.html" rel="noopener">amendement I-5, « Adopté »</a> ; <a href="https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-de-finances-pour-2027.html" rel="noopener">Sénat, budget 2027</a> ; <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11249" rel="noopener">service-public F11249</a> (apprentis) ; <a href="https://www.impots.gouv.fr/particulier/salaires-et-assimiles" rel="noopener">impots.gouv.fr, salaires</a> (5 405 €) ; <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1419" rel="noopener">F1419</a> (barème), <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34328" rel="noopener">F34328</a> (décote, seuil de 61 €), <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1989" rel="noopener">F1989</a> (10 %).</p>
+<p class="note">Source du 21 décembre 2026 : <a href="https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire" rel="noopener">budget 2027, texte définitif n° 413</a> (recherche de « 81 bis » dans les 387 pages : aucune occurrence, alors que le <a href="https://www.senat.fr/leg/tas26-040.html" rel="noopener">texte du Sénat</a> le modifiait) et <a href="https://www.assemblee-nationale.fr/dyn/17/dossiers/PLF_2027" rel="noopener">dossier de l'Assemblée</a>. Sources du 4 décembre 2026 : <a href="https://www.senat.fr/enseance/2026-2027/155/Amdt_I-5.html" rel="noopener">amendement I-5, « Adopté »</a> ; <a href="https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-de-finances-pour-2027.html" rel="noopener">Sénat, budget 2027</a> ; <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11249" rel="noopener">service-public F11249</a> (apprentis) ; <a href="https://www.impots.gouv.fr/particulier/salaires-et-assimiles" rel="noopener">impots.gouv.fr, salaires</a> (5 405 €) ; <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1419" rel="noopener">F1419</a> (barème), <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34328" rel="noopener">F34328</a> (décote, seuil de 61 €), <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1989" rel="noopener">F1989</a> (10 %).</p>
 
 <footer>
   <p>Information générale, pas un conseil fiscal. Rien n'est envoyé : le calcul se fait dans votre navigateur.</p>

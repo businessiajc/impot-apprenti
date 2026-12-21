@@ -101,12 +101,12 @@
     z.textContent = "";
     if (isNaN(a) || isNaN(o) || a <= 0) { z.appendChild(el("p", "Entrez le salaire d'apprenti en chiffres, par exemple 14300.", "verdict")); return; }
     var r = Senat.comparer(a, o), e = Senat.euros;
-    z.appendChild(el("p", r.ajoute ? e(r.ajoute) + " de salaire deviendraient imposables." : "Aucun effet : ce salaire resterait entièrement exonéré.", "verdict"));
+    z.appendChild(el("p", r.ajoute ? e(r.ajoute) + " de salaire seraient devenus imposables avec l'amendement, abandonné." : "Aucun effet : ce salaire serait resté entièrement exonéré.", "verdict"));
     z.appendChild(el("p", "S'il déclare seul : impôt d'environ " + e(r.actuel.impot) + " aujourd'hui, " + e(r.senat.impot) + " avec le texte du Sénat."));
     if (r.ajoute) {
       z.appendChild(el("p", "S'il est rattaché à ses parents, impôt en plus pour eux, selon leur taux marginal : " + r.parents.map(function (x) { return e(x.impot) + " à " + x.taux + " %"; }).join(", ") + "."));
     }
-    z.appendChild(el("p", "Ordre de grandeur, avec les chiffres des revenus 2025. La mesure n'est pas définitive.", "note"));
+    z.appendChild(el("p", "Ordre de grandeur, avec les chiffres des revenus 2025. La mesure ne figure pas dans le budget adopté.", "note"));
   };
 })();
 </script>
